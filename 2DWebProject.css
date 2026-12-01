@@ -1,0 +1,348 @@
+* {
+    box-sizing: border-box;
+	margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+    width: 100%; height: 100vh; padding: 10vh 10vw;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: space-around;
+    font-size: 3vmin;
+    overflow: hidden;
+    position: relative;
+    
+  }
+
+nav {
+    position: fixed;
+    top:2vmin; right: 2vmin;
+    font-family: 'Croissant One', cursive;
+    
+    
+
+    z-index: 2;
+} 
+
+nav a {
+    display: block; 
+    width: 12vmin; 
+    height: 4vmin; 
+    margin-bottom: 2vmin;
+    background:#C5E90B; 
+    color: #FFF200;
+    border:3px solid #000; 
+    border-radius: 30%;
+    font-size: 2vmin; 
+    text-align: center;
+    position: relative; 
+    
+    text-decoration: none;
+    transition: 0.5s;
+}
+#HomePage #mountain {
+    position: absolute;
+    right: 0;
+    bottom: 20vh;
+    width: 40vw;
+    height: 34vh;
+    object-fit: contain;
+    object-position: right bottom;
+}
+#HomePage > h1 {
+    position: relative;
+    top: -2vh;
+}
+#bajie{
+    width: 20vw;
+    position: relative;
+    left:-30vw;
+    top:-35vh;
+    
+    
+   
+    
+    
+}
+nav .selected { background:rgba( 255,255,255,0.5 ); }
+
+#ground{
+    width: 100%;
+    height: 20vh;
+    position: absolute;
+    bottom: 0;
+    background-color: #CBB387;
+}
+h1{
+    font-family: 'Croissant One', cursive;
+    font-size: 10vmin;
+    color:black;
+}
+
+.author { 
+    font-size: 4vmin;
+    font-family: 'Croissant One', cursive;
+    color:#FFAE42;
+
+}
+#HomePage {
+    background-color:#D1FFBD;
+    overflow: hidden;
+    animation: time-past 10s linear infinite ;
+}
+
+/*section1*/
+#StoryOutlineCTRL {
+  height: 200vh;
+  position: relative;
+  background-color:#D1FFBD;
+  
+}
+#StoryOutline h1{
+  font-size: 4vmin;
+
+}
+#StoryOutline #Wukong, #StoryOutline #monster {
+  position: absolute;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  height: 80vh;
+}
+
+#StoryOutline #Wukong {
+  transform: translateX(-20vw);
+  
+}
+#StoryOutline #monster {
+  transform: translateX(100vw);
+  animation: monster 1s ease-out 1 forwards paused;
+}
+
+/*keyfreams*/
+@keyframes time-past{
+    0%{background-color:#D1FFBD}
+    25%{background-color:#D3D3D3}
+    50%{background-color:#F9C70C}
+    100%{background-color:#E6D1F2}
+}
+@keyframes monster {
+  0% { transform: translateX(50vw) }
+  100% { transform: translateX(10vw) }
+}
+
+/*section2*/
+#Characters {
+  background-color:#D3D3D3;
+  
+  background-blend-mode: multiply;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  display: grid;
+  grid-template-columns:  60% 10% 30%;
+  grid-template-rows: 45% 10% 45%;
+}
+
+#Characters h1 {
+  
+  color: #FFEE99;
+  position:top;
+  font-size: 8vmin;
+  grid-area: 1 / 1;
+}
+
+
+
+#slides {
+  grid-area: 1 / 3 / 4;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+#slides img {
+  position: absolute;
+  height: 100%;
+  border-radius: 2vmin;
+  transition: 0.25s transform;
+}
+
+#slides:hover img {
+  transform: scale(1.05);
+}
+
+#captions {
+  grid-area: 3 / 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#captions p {
+  position: absolute;
+  
+  background-blend-mode: multiply;
+  padding: 5vmin;
+  text-shadow: none;
+  
+}
+
+/*section3*/
+#HistoricalPicture {
+  background-color:#F9C70C;
+  background-blend-mode: overlay;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+#HistoricalPicture h1 {
+  
+  color: #AA381E;
+  text-shadow: 0 2px 5px #000;
+  font-size: 8vmin;
+}
+
+#HistoricalPicture .author {
+  color: black;
+}
+
+#HistoricalPicture img {
+  width: 14vw;
+  margin: 2vw;
+  border: 5px solid #AA381E;
+  border-radius: 7vw 7vw 0.5vw 0.5vw;
+  text-shadow: 0 1px 3px #000;
+  object-fit: cover;
+}
+
+#lightboxOverlay {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  top: 0;
+  background: rgb( 0, 0, 0, 0.75 ) url(loading.gif) center center no-repeat;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#lightboxImage {
+  max-width: 80vw;
+  max-height: 80vh;
+  border: 10px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0px 10px 20px #000;
+}
+
+
+/*foot*/
+#Form{
+  background-color:#E6D1F2;
+}
+#error {
+    border: 2px solid #f00;
+    background-color: #FFAE42;
+    padding: 50px;
+    border-radius: 50px;
+    visibility: hidden;
+    padding: 0px 100px;
+    max-height: 0px;
+    opacity: 0;
+    overflow: hidden;
+    transition: 1s;
+  }
+  
+  #error.show {
+    visibility: visible;
+    padding: 10px;
+    max-height: 100px;
+    opacity: 1;
+  }
+  
+input,
+textarea,
+button {
+  font-family: sans-serif;
+  font-size: 20px;
+  vertical-align: middle;
+  appearance: none;
+}
+
+input[type=text] {
+    border: 2px solid hsl(160, 30%, 80%);
+    border-radius: 50px;
+    padding: 5px;
+    background: linear-gradient( hsl(160,30%,95%), hsl(160,30%,100%) );
+    }
+input[type=text]:focus {
+    outline: 0px;
+    border-color: hsl(160, 60%, 60%);
+    box-shadow: 0px 0px 0px 3px hsl(160, 50%, 90%);
+  }
+input[type=range] {
+    appearance: auto;
+    
+    accent-color:#FFD770;
+}
+#message {
+    width: 500px;
+    height: 5em;
+    
+  }
+
+#remaining {
+    font-size: 20px;
+    font-style: italic;
+    color: #8B0000;
+  }
+#logo{
+  position:left;
+}
+
+::-webkit-slider-runnable-track {
+  border: 2px solid hsl(18, 30%, 80%);
+  border-radius: 5px;
+  padding: 5px;
+  background: linear-gradient( hsl(160,30%,95%), hsl(160,30%,100%) );
+  }
+
+::-webkit-slider-thumb {
+  appearance: none;
+  width: 50px;
+  height: 10px;
+  border-radius: 5px;
+  background: hsl(18, 72%, 53%);
+  box-shadow: 0 1px 2px hsl( 0, 0%, 0%, 0.5);
+}
+/* preloader */
+#preloader{
+  position: fixed;
+  z-index:10;
+  background: #000;
+  color: #aef;
+  font:3vmin arial, sans-serif;
+}
+#preloader p{
+  animation: pulse 0.75s ease infinite alternate;
+}
+@keyframes pulse {
+  0%{opacity:0.25;}
+  
+  100%{opacity: 1;}
+  
+}
+#preloader.loaded{
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}

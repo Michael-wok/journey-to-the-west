@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT2092 A1 2DWebProject</title>
+		<link rel="stylesheet" href="2DWebProject.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Dancing+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" >
+</head>
+<body>
+  <nav>
+    <a href="#HomePage" class="selected">Home</a>
+    <a href="#StoryOutline">Story</a>
+    <a href="#Characters">Character</a>
+    <a href="#HistoricalPicture">Literature</a>
+    <a href="#Form">Form</a>
+  </nav>
+  <section id="HomePage">
+    <img id="mountain" src="mountain.png" alt="">
+    <canvas id="Bajie-walk" width="850" height="550"> </canvas>
+    <script>
+      let Bajie = new rive.Rive( {
+      src: 'Bajie.riv',
+      canvas: document.querySelector('#Bajie-walk'),
+      autoplay: true
+      } );
+    </script>
+    
+    
+    <div id="ground"></div>
+    <h1  data-aos="fade-up">The Journal to West</h1>
+    <p data-aos="fade-in" class="author">By Wu Chengen</p>
+    <p >
+      <canvas id="rock" width="500" height="500"></canvas>
+    </p>
+    <img id="bajie" src="Bajie.svg" alt="">
+    
+    
+    
+  </section>
+<div id='StoryOutlineCTRL'>
+  <section id="StoryOutline">
+    <h1>The brief of the Journal to West. </h1>
+    <p>
+      The novel mainly tells the story of Sun Wukong born, 
+      follow the bodhi master and make trouble in heaven, 
+      met the Tang Seng, pig Bajie, monk Shaseng and white dragon horse, 
+      ahead to the west, along the way through the hardships, demons, experienced 
+      81 difficulties, finally arrived in the west to see the Buddha, 
+      finally they were all turned into Buddhas.
+    </p>
+    <canvas id="Wukong" width="510" height="860"></canvas>
+    <img id="monster" src="bone.png">
+  
+    
+    
+    
+  </section>
+</div>
+  <section id="Characters">
+    <div id="slides">
+      <img src="Wukong.png">
+      <img src="Bajie.png">
+      <img src="bone.png">
+    </div>
+
+    <div id="captions">
+      <p>Sun Wukong, master 72 changes, golden eyes and other skills. He wons magic cudgel.</p>
+      <p>Bajie, master 36 changes, once is the marshal of Tianpeng. </p>
+      <p>White Bone Demon, devious and cunning, she tried 3rd time to eat Tangseng.</p>
+    </div>
+
+    <div id="name">
+      <h1>Sun Wukong</h1>
+      <h1>Bajie</h1>
+      <h1>White Bone Demon</h1>
+    </div>
+    
+    
+  </section>
+  <section id="HistoricalPicture">
+    <h1>Journey to the West atlas</h1>
+    <p class="author">By Wu Mingshi</p>
+    <p>
+      <a href="p1.jpeg" data-lightBox><img src="ps1.png"></a>
+      <a href="p2.jpeg" data-lightBox><img src="ps2.png"></a>
+      <a href="p3.jpeg" data-lightBox><img src="ps3.png"></a>
+      <a href="p4.jpeg" data-lightBox><img src="ps4.png"></a>
+    </p>
+  </section>
+
+  
+
+  <section id="Form">
+    <h1>Question Form</h1>
+    <audio src="error.wav"id='error-sound' preload="auto"></audio>
+    
+    <div id="error">You must enter your name.</div>
+
+    <form action="" id="finalForm">
+
+    
+    <p>
+      <label for="username">Your name:</label>
+      <input type="text" id="username" />
+      <button type="button" id="clearButton">Clear</button>
+    </p>
+
+    
+    <p>
+      <label for="age">Your age:</label>
+      <input type="number" id="age" min="1"max='150'/>
+    </p>
+
+    <p>
+      <label for="e-mail">Your e-mail address:</label>
+      <input type="text" id="e-mail" />
+    </p>
+
+    
+    <p>
+      <label for="likeRate">How much you like this story:</label>
+      <input type="range" id="likeRate" min="1"max='10'value='5' step="1"/>
+      <output id="likeRateOutput">5</output>
+    </p>
+
+   
+    
+
+    
+    <p>
+      <label for="message">Describe how you like the story:</label><br />
+      <textarea id="message" placeholder='My favourite part is...' maxlength='250'></textarea><br />
+      <output id="remainingOutput">250 characters left</output>
+    </p>
+
+    <p>
+      <button type="submit">Submit Form</button>
+    </p>
+    <img id='logo' src="full-logo.png" alt="">
+
+  </form>
+    
+    
+  </section>
+  <script src="https://unpkg.com/@rive-app/canvas"> </script>
+  <script src="form-inputs.js"></script>
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"> </script>
+  <script src="jquery-3.7.1.min.js"></script>
+  <script src="slideshow.js"></script>
+  <script src="lightbox.js"></script>
+  <script>
+    AOS.init({
+      'anchor-placement': 'center-center',
+      'duration' : 1000, 
+     
+      'easing' : 'ease', 
+      
+    });
+  </script>
+</body>
+</html>
